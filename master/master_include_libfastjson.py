@@ -38,21 +38,6 @@ factoryLibFastJsonFedora64.addStep(ShellCommand(command=["make"]))
 factoryLibFastJsonFedora64.addStep(ShellCommand(command=["make", "check", "V=0"], lazylogfiles=True, logfiles={"test-suite.log": "tests/test-suite.log"}, maxTime=3600))
 factoryLibFastJsonFedora64.addStep(ShellCommand(command=["bash", "-c", "if [ -f CI/try_merge.sh ] ; then CI/try_merge.sh ; fi"], lazylogfiles=True, logfiles={"test-suite.log": "tests/test-suite.log"}))
 
-# SOLARIS
-factoryLibFastJsonSolaris = BuildFactory()
-factoryLibFastJsonSolaris.addStep(GitHub(repourl=repoGitUrl, mode='full', retryFetch=True))
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["autoreconf", "-fvi"], env=solarisenv_sunstudio))
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["./configure", "--prefix=/usr"], env=solarisenv_sunstudio, logfiles={"config.log": "config.log"}))
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["gmake", "V=0"], env=solarisenv_sunstudio))
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["gmake", "check", "V=0"], env=solarisenv_sunstudio, logfiles={"test-suite.log": "tests/test-suite.log"}, lazylogfiles=True, maxTime=3600))
-# we now try different compilers. Here, we restrict ourselfs to just the
-# build step in order to save ressources and time.
-# GCC
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["gmake", "clean"], env=solarisenv_sunstudio))
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["autoreconf", "-fvi"], env=solarisenv_gcc))
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["./configure", "--prefix=/usr", ], env=solarisenv_gcc, logfiles={"config.log": "config.log"}, name="GCC configure"))
-factoryLibFastJsonSolaris.addStep(ShellCommand(command=["gmake", "V=0"], env=solarisenv_gcc))
-
 # FREEBSD
 factoryLibFastJsonFreeBsd = BuildFactory()
 factoryLibFastJsonFreeBsd.addStep(GitHub(repourl=repoGitUrl, mode='full', retryFetch=True))
@@ -74,10 +59,10 @@ appendBuilders( lc, 'rsyslog', 'libfastjson',
 		factoryLibFastJsonFedora64,	# Fedora64
 		factoryLibFastJson,		# Ubuntu
 		factoryLibFastJson,		# Ubuntu16
-		factoryLibFastJsonSolaris,	# Solaris10x64
-		factoryLibFastJsonSolaris,	# Solaris10sparc
-		factoryLibFastJsonSolaris,	# Solaris11x64
-		factoryLibFastJsonSolaris,	# Solaris11sparc
+		None,				# Solaris10x64
+		None,				# Solaris10sparc
+		None,				# Solaris11x64
+		None,				# Solaris11sparc
 		factoryLibFastJson,		# UbuntuCron
 		factoryLibFastJson,		# DockerUbuntu
 		factoryLibFastJson,		# DockerUbuntu18

@@ -23,7 +23,7 @@ def init_globals(globalvars_dict):
 
 # --- FUNCTIONS
 #Append Schedulers Helper Function
-def appendSchedulers(lc, szRepoOwner, szRepoProject, szGitBranch):
+def appendSchedulers(lc, szRepoOwner, szRepoProject, szGitBranch, with_solaris=True):
 	#lc['schedulers'].append(SingleBranchScheduler(
 			    #name="sched-" + szRepoOwner + "-" + szRepoProject + "-ubuntu",
 			    #change_filter=filter.ChangeFilter(project=szRepoProject,branch=szGitBranch),
@@ -76,16 +76,17 @@ def appendSchedulers(lc, szRepoOwner, szRepoProject, szGitBranch):
 			    change_filter=filter.ChangeFilter(project=szRepoProject,branch=szGitBranch),
 			    treeStableTimer=None,
 			    builderNames=[szRepoProject + " freebsd12 " + szRepoOwner]))
-	lc['schedulers'].append(SingleBranchScheduler(
-			    name="sched-" + szRepoOwner + "-" + szRepoProject + "-solaris",
-			    change_filter=filter.ChangeFilter(project=szRepoProject,branch=szGitBranch),
-			    treeStableTimer=None,
-			    builderNames=[
-#						szRepoProject + " solaris10x64 " + szRepoOwner, 
-						szRepoProject + " solaris11sparc " + szRepoOwner, 
-#						szRepoProject + " solaris10sparc " + szRepoOwner,
-						szRepoProject + " solaris11x64 " + szRepoOwner, 
-					]))
+	if with_solaris:
+		lc['schedulers'].append(SingleBranchScheduler(
+				    name="sched-" + szRepoOwner + "-" + szRepoProject + "-solaris",
+				    change_filter=filter.ChangeFilter(project=szRepoProject,branch=szGitBranch),
+				    treeStableTimer=None,
+				    builderNames=[
+#							szRepoProject + " solaris10x64 " + szRepoOwner, 
+							szRepoProject + " solaris11sparc " + szRepoOwner, 
+#							szRepoProject + " solaris10sparc " + szRepoOwner,
+							szRepoProject + " solaris11x64 " + szRepoOwner, 
+						]))
 
 #Append Builders Helper Function 
 def appendBuilders(	lc, szRepoOwner, szRepoProject, 
@@ -209,26 +210,31 @@ def appendBuilders(	lc, szRepoOwner, szRepoProject,
 #		"github_repo_name": szRepoProject,
 #	      },
 #	    ))
-	lc['builders'].append(
-	    BuilderConfig(name=szRepoProject + " solaris11sparc " + szRepoOwner,
-	      workernames=["slave-solaris11sparc"],
-	      factory=factorySolaris11sparc,
-	      tags=[szRepoProject + " " + szRepoOwner],
-	      properties={
-		"github_repo_owner": szRepoOwner,
-		"github_repo_name": szRepoProject,
-	      },
-	    ))
-	lc['builders'].append(
-	    BuilderConfig(name=szRepoProject + " solaris11x64 " + szRepoOwner,
-	      workernames=["slave-solaris11x64"],
-	      factory=factorySolaris11x64,
-	      tags=[szRepoProject + " " + szRepoOwner],
-	      properties={
-		"github_repo_owner": szRepoOwner,
-		"github_repo_name": szRepoProject,
-	      },
-	    ))
+	solaris_builder_names = []
+	if factorySolaris11sparc:
+		solaris_builder_names.append(szRepoProject + " solaris11sparc " + szRepoOwner)
+		lc['builders'].append(
+		    BuilderConfig(name=szRepoProject + " solaris11sparc " + szRepoOwner,
+		      workernames=["slave-solaris11sparc"],
+		      factory=factorySolaris11sparc,
+		      tags=[szRepoProject + " " + szRepoOwner],
+		      properties={
+			"github_repo_owner": szRepoOwner,
+			"github_repo_name": szRepoProject,
+		      },
+		    ))
+	if factorySolaris11x64:
+		solaris_builder_names.append(szRepoProject + " solaris11x64 " + szRepoOwner)
+		lc['builders'].append(
+		    BuilderConfig(name=szRepoProject + " solaris11x64 " + szRepoOwner,
+		      workernames=["slave-solaris11x64"],
+		      factory=factorySolaris11x64,
+		      tags=[szRepoProject + " " + szRepoOwner],
+		      properties={
+			"github_repo_owner": szRepoOwner,
+			"github_repo_name": szRepoProject,
+		      },
+		    ))
 #	lc['builders'].append(
 #	   BuilderConfig(name=szRepoProject + " docker-ubuntu24 " + szRepoOwner,
 #	     workernames=["docker-ubuntu24"],
@@ -276,17 +282,7 @@ def appendBuilders(	lc, szRepoOwner, szRepoProject,
 	lc['schedulers'].append(ForceScheduler(
 		name="pull_" + szRepoOwner + "_" + szRepoProject,
 		label="1. Pull Requests-" + szRepoOwner + "-" + szRepoProject,
-		builderNames=[  #szRepoProject + " ubuntu24 " + szRepoOwner
-				#,szRepoProject + " debian " + szRepoOwner
-#				,szRepoProject + " raspbian " + szRepoOwner
-				szRepoProject + " centos6 " + szRepoOwner
-				#,szRepoProject + " suse " + szRepoOwner
-				,szRepoProject + " solaris11sparc " + szRepoOwner
-				,szRepoProject + " solaris11x64 " + szRepoOwner
-#				,szRepoProject + " docker-ubuntu24 " + szRepoOwner
-#				,szRepoProject + " docker-ubuntu18 " + szRepoOwner
-#				,szRepoProject + " docker-centos7 " + szRepoOwner
-			],
+		builderNames=[szRepoProject + " centos6 " + szRepoOwner] + solaris_builder_names,
 		codebases=[
 			util.CodebaseParameter(
 				"", 
@@ -300,36 +296,19 @@ def appendBuilders(	lc, szRepoOwner, szRepoProject,
 		],
 	))
 
-	lc['schedulers'].append(ForceScheduler(
-		name="forceall_" + szRepoOwner + "_" + szRepoProject,
-		label="2. Force All-" + szRepoOwner + "-" + szRepoProject,
-		builderNames=[	#szRepoProject + " ubuntu24 " + szRepoOwner
-				#,szRepoProject + " debian " + szRepoOwner
-#				,szRepoProject + " raspbian " + szRepoOwner
-				#szRepoProject + " suse " + szRepoOwner
-				szRepoProject + " solaris11sparc " + szRepoOwner
-				,szRepoProject + " solaris11x64 " + szRepoOwner
-#				,szRepoProject + " docker-ubuntu24 " + szRepoOwner
-#				,szRepoProject + " docker-ubuntu18 " + szRepoOwner
-#				,szRepoProject + " docker-centos7 " + szRepoOwner
-				],
-	))
-	
-	lc['schedulers'].append(SingleBranchScheduler(
-		name="github_" + szRepoOwner + "_" + szRepoProject,
-		change_filter=filter.ChangeFilter(	category="pull", 
-							project=szRepoOwner + "/" + szRepoProject),
-		builderNames=[  #szRepoProject + " ubuntu24 " + szRepoOwner
-				#,szRepoProject + " debian " + szRepoOwner
-#				,szRepoProject + " raspbian " + szRepoOwner
-				#szRepoProject + " suse " + szRepoOwner
-				szRepoProject + " solaris11sparc " + szRepoOwner
-				,szRepoProject + " solaris11x64 " + szRepoOwner
-#				,szRepoProject + " docker-ubuntu24 " + szRepoOwner
-#				,szRepoProject + " docker-ubuntu18 " + szRepoOwner
-#				,szRepoProject + " docker-centos7 " + szRepoOwner
-			],
-	))
+	if solaris_builder_names:
+		lc['schedulers'].append(ForceScheduler(
+			name="forceall_" + szRepoOwner + "_" + szRepoProject,
+			label="2. Force All-" + szRepoOwner + "-" + szRepoProject,
+			builderNames=solaris_builder_names,
+		))
+
+		lc['schedulers'].append(SingleBranchScheduler(
+			name="github_" + szRepoOwner + "_" + szRepoProject,
+			change_filter=filter.ChangeFilter(	category="pull", 
+								project=szRepoOwner + "/" + szRepoProject),
+			builderNames=solaris_builder_names,
+		))
 
 
 # ----------------------------------------------
