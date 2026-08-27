@@ -1202,16 +1202,19 @@ lc['builders'].append(
 #	"github_repo_name": "rsyslog",
 #      },
 #    ))
-lc['builders'].append(
-    BuilderConfig(name="rsyslog solaris11sparc rsyslog",
-      workernames=["slave-solaris11sparc"],
-      factory=factoryRsyslogSolaris11sparc,
-      tags=["rsyslog"],
-      properties={
-	"github_repo_owner": "rsyslog",
-	"github_repo_name": "rsyslog",
-      },
-    ))
+# Temporarily disabled on 2026-08-27: the Solaris SPARC provider has severe
+# issues. This was discussed with the provider; re-enable only after it is
+# confirmed stable again.
+#lc['builders'].append(
+#    BuilderConfig(name="rsyslog solaris11sparc rsyslog",
+#      workernames=["slave-solaris11sparc"],
+#      factory=factoryRsyslogSolaris11sparc,
+#      tags=["rsyslog"],
+#      properties={
+#	"github_repo_owner": "rsyslog",
+#	"github_repo_name": "rsyslog",
+#      },
+#    ))
 lc['builders'].append(
     BuilderConfig(name="rsyslog solaris11x64 rsyslog",
       workernames=["slave-solaris11x64"],
@@ -1273,7 +1276,7 @@ lc['schedulers'].append(ForceScheduler(
 			#,"rsyslog suse rsyslog"
 #			,"rsyslog solaris10x64 rsyslog"
 #			,"rsyslog solaris10x64 sunstudio"
-			,"rsyslog solaris11sparc rsyslog"
+#			,"rsyslog solaris11sparc rsyslog"
 #			,"rsyslog solaris11x64 rsyslog"
 #			,"rsyslog docker-arm-ubuntu18"
 			,"rsyslog gen kafka distcheck"
@@ -1304,7 +1307,7 @@ lc['schedulers'].append(ForceScheduler(
 			#,"rsyslog suse rsyslog"
 #			,"rsyslog solaris10x64 rsyslog"
 #			,"rsyslog solaris10x64 sunstudio"
-			,"rsyslog solaris11sparc rsyslog"
+#			,"rsyslog solaris11sparc rsyslog"
 #			,"rsyslog solaris11x64 rsyslog"
 #			,"rsyslog docker-arm-ubuntu18"
 			,"rsyslog gen kafka distcheck"
@@ -1326,19 +1329,20 @@ lc['schedulers'].append(SingleBranchScheduler(
 		],
 ))
 
-lc['schedulers'].append(SingleBranchScheduler(
-	name="github_rsyslog_rsyslog_solaris",
-	change_filter=filter.ChangeFilter(
-		category="pull",
-		project="rsyslog/rsyslog",
-		filter_fn=change_triggers_rsyslog_solaris_pr,
-	),
-	builderNames=[
-#			"rsyslog solaris10x64 rsyslog"
-#			,"rsyslog solaris10x64 sunstudio"
-			"rsyslog solaris11sparc rsyslog",
-		],
-))
+# Temporarily disable the Solaris PR scheduler; see the builder note above.
+#lc['schedulers'].append(SingleBranchScheduler(
+#	name="github_rsyslog_rsyslog_solaris",
+#	change_filter=filter.ChangeFilter(
+#		category="pull",
+#		project="rsyslog/rsyslog",
+#		filter_fn=change_triggers_rsyslog_solaris_pr,
+#	),
+#	builderNames=[
+##			"rsyslog solaris10x64 rsyslog"
+##			,"rsyslog solaris10x64 sunstudio"
+#			"rsyslog solaris11sparc rsyslog",
+#		],
+#))
 
 # Daily full testbench on Solaris 11x64 (main only); see Solaris 11x64 CI plan
 lc['schedulers'].append(schedulers.Nightly(
@@ -1558,4 +1562,3 @@ if False:
 		],
 	))
 	# ---
-
