@@ -74,3 +74,8 @@
   assume that a legacy root SSH key is accepted or that `rger` has sudo/LXD
   access; confirm `sudo -n true` and only then inspect or change the host.
   Never commit private keys, their storage locations, passwords, or tokens.
+- `cloudbuild1` is not a Buildbot worker or agent. It prepares Ubuntu source
+  files for Launchpad: Debian files are generated daily by cron and manually
+  for Florian's release work, then Launchpad uses those files to build the
+  Ubuntu packages. Do not diagnose an absent `buildbot-worker` service there
+  as a Buildbot outage.
