@@ -120,16 +120,6 @@ factoryLibrelpFreebsd.addStep(ShellCommand(command=["make", "check", "V=0"], env
 # ---
 
 
-# --- Solaris
-factoryLibrelpSolaris= BuildFactory()
-factoryLibrelpSolaris.addStep(GitHub(repourl=repoGitUrl, mode='full', retryFetch=True))
-factoryLibrelpSolaris.addStep(ShellCommand(command=["autoreconf", "-fvi"], env=solarisenv_sunstudio))
-factoryLibrelpSolaris.addStep(ShellCommand(command=["./configure", "V=0"], env=solarisenv_sunstudio, logfiles={"config.log": "config.log"}))
-#factoryLibrelpSolaris.addStep(ShellCommand(command=["./configure", "V=0", "--enable-tls-openssl"], env=solarisenv_sunstudio, logfiles={"config.log": "config.log"}))
-factoryLibrelpSolaris.addStep(ShellCommand(command=["make"], env=solarisenv_sunstudio))
-factoryLibrelpSolaris.addStep(ShellCommand(command=["make", "check", "V=0"], env=solarisenv_sunstudio, logfiles={"test-suite.log": "tests/test-suite.log"}, lazylogfiles=True, maxTime=3600))
-# ---
-
 # build-only check: gcc8
 factoryLibrelpDockerBuild_gcc8 = BuildFactory()
 factoryLibrelpDockerBuild_gcc8.addStep(GitHub(repourl=repoGitUrl, mode='full', retryFetch=True))
@@ -167,10 +157,10 @@ appendBuilders( lc, 'rsyslog', 'librelp',
 		factoryLibrelp,		# Fedora64
 		factoryLibrelp,		# Ubuntu
 		factoryLibrelp,		# Ubuntu16
-		factoryLibrelpSolaris,	# Solaris10x64
-		factoryLibrelpSolaris,	# Solaris10sparc
-		factoryLibrelpSolaris,	# Solaris11x64
-		factoryLibrelpSolaris,	# Solaris11sparc
+		None,				# Solaris10x64 (librelp 2.x: no Solaris builders)
+		None,				# Solaris10sparc (librelp 2.x: no Solaris builders)
+		None,				# Solaris11x64 (librelp 2.x: no Solaris builders)
+		None,				# Solaris11sparc (librelp 2.x: no Solaris builders)
 		factoryLibrelp,		# UbuntuCron
 		factoryLibrelp,		# DockerUbuntu
 		factoryLibrelp_asan_ubsan,	# DockerUbuntu18
