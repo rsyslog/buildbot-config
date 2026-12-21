@@ -245,7 +245,7 @@ factoryRsyslogSolaris11x64.addStep(ShellCommand(command=["bash", "-c", "tests/so
 factoryRsyslogSolaris11x64.addStep(ShellCommand(command=["bash", "-c", "tests/solaris/prep-libfastjson.sh"], env=solarisenv_sunstudio, name="building libfastjson dependency", descriptionDone="built libfastjson dependency"))
 # begin "real" work
 factoryRsyslogSolaris11x64.addStep(ShellCommand(command=["autoreconf", "-fvi"], env=solarisenv_sunstudio, name="autoreconf for SunStudio Compiler"))
-factoryRsyslogSolaris11x64.addStep(ShellCommand(command=["./configure", "V=0", "--disable-dependency-tracking", "--disable-generate-man-pages", "--enable-testbench", "--enable-improg", "--enable-imdiag", "--enable-imfile", "--enable-impstats", "--disable-impstats-push", "--enable-mmanon", "--enable-mmaudit", "--enable-mmfields", "--enable-mmjsonparse", "--enable-mmpstrucdata", "--enable-mmsequence", "--enable-mmutf8fix", "--enable-mail", "--enable-omprog", "--enable-omruleset", "--enable-omstdout", "--enable-omuxsock", "--enable-pmaixforwardedfrom", "--enable-pmciscoios", "--enable-pmcisconames", "--enable-pmlastmsg", "--enable-pmsnare", "--enable-libgcrypt", "--disable-mmnormalize", "--disable-omudpspoof", "--enable-relp", "--disable-snmp", "--disable-mmsnmptrapd", "--enable-gnutls", "--enable-usertools=no", "--disable-valgrind"], env=solarisenv_sunstudio, logfiles={"config.log": "config.log"}))
+factoryRsyslogSolaris11x64.addStep(ShellCommand(command=["./configure", "V=0", "--disable-dependency-tracking", "--disable-generate-man-pages", "--enable-testbench", "--enable-imsolaris", "--enable-improg", "--enable-imdiag", "--enable-imfile", "--enable-impstats", "--disable-impstats-push", "--enable-mmanon", "--enable-mmaudit", "--enable-mmfields", "--enable-mmjsonparse", "--enable-mmpstrucdata", "--enable-mmsequence", "--enable-mmutf8fix", "--enable-mail", "--enable-omprog", "--enable-omruleset", "--enable-omstdout", "--enable-omuxsock", "--enable-pmaixforwardedfrom", "--enable-pmciscoios", "--enable-pmcisconames", "--enable-pmlastmsg", "--enable-pmsnare", "--enable-libgcrypt", "--disable-mmnormalize", "--disable-omudpspoof", "--enable-relp", "--disable-snmp", "--disable-mmsnmptrapd", "--enable-gnutls", "--enable-usertools=no", "--disable-valgrind"], env=solarisenv_sunstudio, logfiles={"config.log": "config.log"}))
 factoryRsyslogSolaris11x64.addStep(ShellCommand(command=["gmake", "-j", "V=0"], env=solarisenv_sunstudio, name="build with SunStudio", haltOnFailure=True))
 # DISABLE if interactive testing is done on machine
 #, "TESTS=imfile-readmode2.sh"
@@ -1225,6 +1225,16 @@ lc['builders'].append(
 	"github_repo_name": "rsyslog",
       },
     ))
+lc['builders'].append(
+    BuilderConfig(name="rsyslog solaris11x64 pr",
+      workernames=["slave-solaris11x64"],
+      factory=factoryRsyslogSolaris11x64,
+      tags=["rsyslog", "pull-request"],
+      properties={
+	"github_repo_owner": "rsyslog",
+	"github_repo_name": "rsyslog",
+      },
+    ))
 if False:
 	lc['builders'].append(
 		BuilderConfig(name="rsyslog docker-arm-ubuntu18",
@@ -1329,7 +1339,7 @@ lc['schedulers'].append(SingleBranchScheduler(
 		],
 ))
 
-# Temporarily disable the Solaris PR scheduler; see the builder note above.
+# The separate SPARC PR scheduler remains disabled due to provider issues.
 #lc['schedulers'].append(SingleBranchScheduler(
 #	name="github_rsyslog_rsyslog_solaris",
 #	change_filter=filter.ChangeFilter(
@@ -1343,6 +1353,15 @@ lc['schedulers'].append(SingleBranchScheduler(
 #			"rsyslog solaris11sparc rsyslog",
 #		],
 #))
+
+lc['schedulers'].append(SingleBranchScheduler(
+	name="github_rsyslog_rsyslog_solaris11x64",
+	change_filter=filter.ChangeFilter(
+		category="pull",
+		project="rsyslog/rsyslog",
+	),
+	builderNames=["rsyslog solaris11x64 pr"],
+))
 
 # Daily full testbench on Solaris 11x64 (main only); see Solaris 11x64 CI plan
 lc['schedulers'].append(schedulers.Nightly(

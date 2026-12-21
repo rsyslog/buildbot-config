@@ -29,8 +29,8 @@ This directory holds the Buildbot **master** configuration. Some files are **not
 
 ## Solaris 11x64 CI
 
-- Builder **`rsyslog solaris11x64 rsyslog`** is removed from default PR/force Solaris schedulers; it runs on a **nightly** schedule on branch **`main`** (see `rsyslog_master_include.py`).
-- On failure, **`GitHubIssuePush`** creates an issue in **`rsyslog/rsyslog`** using the fine-grained token above (body includes build URL and step summary).
+- Builder **`rsyslog solaris11x64 rsyslog`** runs on a **nightly** schedule on branch **`main`**. Builder **`rsyslog solaris11x64 pr`** runs on pull requests using the same worker and factory (see `rsyslog_master_include.py`). The configure step enables `imsolaris` for both.
+- On a nightly `main` failure, **`GitHubIssuePush`** creates an issue in **`rsyslog/rsyslog`** using the fine-grained token above (body includes build URL and step summary). PR failures use the separate builder and do not create issues.
 
 ## Operations
 
