@@ -1,0 +1,23 @@
+master/rsyslog_master_include.py
+  s_5362aeb25440db::t_2f969ff8a57ca1 1228-1237,1339
+  s_5362aeb25440db::t_39a5b2b65b83bd 1338,1343
+  s_5362aeb25440db::t_2095f6769f5859 248
+master/README.md
+  s_5362aeb25440db::t_2f969ff8a57ca1 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b5d4d2db18b2f684811c45bfd3d81f467a83f48a",
+  "prompts": {},
+  "sessions": {
+    "s_5362aeb25440db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29927-8c22-7032-ba0d-ed35b9936518",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Rainer Gerhards <rgerhards@adiscon.com>"
+    }
+  }
+}
