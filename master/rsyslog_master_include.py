@@ -1225,16 +1225,6 @@ lc['builders'].append(
 	"github_repo_name": "rsyslog",
       },
     ))
-lc['builders'].append(
-    BuilderConfig(name="rsyslog solaris11x64 pr",
-      workernames=["slave-solaris11x64"],
-      factory=factoryRsyslogSolaris11x64,
-      tags=["rsyslog", "pull-request"],
-      properties={
-	"github_repo_owner": "rsyslog",
-	"github_repo_name": "rsyslog",
-      },
-    ))
 if False:
 	lc['builders'].append(
 		BuilderConfig(name="rsyslog docker-arm-ubuntu18",
@@ -1339,7 +1329,7 @@ lc['schedulers'].append(SingleBranchScheduler(
 		],
 ))
 
-# The separate SPARC PR scheduler remains disabled due to provider issues.
+# Temporarily disable the Solaris PR scheduler; see the builder note above.
 #lc['schedulers'].append(SingleBranchScheduler(
 #	name="github_rsyslog_rsyslog_solaris",
 #	change_filter=filter.ChangeFilter(
@@ -1353,15 +1343,6 @@ lc['schedulers'].append(SingleBranchScheduler(
 #			"rsyslog solaris11sparc rsyslog",
 #		],
 #))
-
-lc['schedulers'].append(SingleBranchScheduler(
-	name="github_rsyslog_rsyslog_solaris11x64",
-	change_filter=filter.ChangeFilter(
-		category="pull",
-		project="rsyslog/rsyslog",
-	),
-	builderNames=["rsyslog solaris11x64 pr"],
-))
 
 # Daily full testbench on Solaris 11x64 (main only); see Solaris 11x64 CI plan
 lc['schedulers'].append(schedulers.Nightly(
