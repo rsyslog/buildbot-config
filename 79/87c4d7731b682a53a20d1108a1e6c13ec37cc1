@@ -1,0 +1,21 @@
+master/README.md
+  s_5362aeb25440db::t_1dd2bd72cad31a 32-33
+master/rsyslog_master_include.py
+  s_5362aeb25440db::t_1dd2bd72cad31a 1332
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7987c4d7731b682a53a20d1108a1e6c13ec37cc1",
+  "prompts": {},
+  "sessions": {
+    "s_5362aeb25440db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29927-8c22-7032-ba0d-ed35b9936518",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Rainer Gerhards <rgerhards@adiscon.com>"
+    }
+  }
+}
