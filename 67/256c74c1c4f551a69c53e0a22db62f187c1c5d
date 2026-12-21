@@ -1,0 +1,25 @@
+master/rsyslog_master_include.py
+  s_5362aeb25440db::t_2f969ff8a57ca1 1228-1237
+  s_5362aeb25440db::t_39a5b2b65b83bd 1342
+  s_5362aeb25440db::t_5d4a9af2a20e98 1357-1364
+  s_5362aeb25440db::t_2095f6769f5859 248
+  s_5362aeb25440db::t_d1f049faa9bc99 1365
+master/README.md
+  s_5362aeb25440db::t_2f969ff8a57ca1 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67256c74c1c4f551a69c53e0a22db62f187c1c5d",
+  "prompts": {},
+  "sessions": {
+    "s_5362aeb25440db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29927-8c22-7032-ba0d-ed35b9936518",
+        "model": "gpt-6-sol"
+      },
+      "human_author": null
+    }
+  }
+}
